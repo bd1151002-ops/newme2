@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lin Xinyan (林欣妍) | 數位名片與作品集</title>
+  <!-- Google Fonts：支援繁體中文、泰文與英文的可愛圓體字型 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Noto+Sans+TC:wght@400;700&family=Noto+Sans+Thai:wght@400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --pink: #F4A6B8;
+      --sage: #8EAAB0;
+      --blue: #5BB0C9;
+      --yellow: #F7E8A4;
+      --text: #3D4852;
+      --muted: #718096;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Fredoka', 'Noto Sans TC', 'Noto Sans Thai', sans-serif;
+      background: linear-gradient(135deg, #fdfbfb, #eef5f6 50%, #fceef2);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 20px 16px 56px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    /* 頂部三語切換列 */
+    .lang-bar {
+      display: flex;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .lang-btn {
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn:hover {
+      border-color: var(--pink);
+    }
+
+    .lang-btn.active {
+      background: var(--pink);
+      border-color: var(--pink);
+      color: #ffffff;
+    }
+
+    /* 個人數位名片 */
+    .profile {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 8px 20px rgba(142, 170, 176, 0.16);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 24px;
+      border-top: 8px solid var(--pink);
+    }
+
+    .avatar {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--pink);
+      background: #f1f5f9;
+      margin: 0 auto;
+      display: block;
+    }
+
+    .info {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #E6F4F7;
+      color: #2B7A8E;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      margin-bottom: 6px;
+    }
+
+    .bio {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-link {
+      padding: 8px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.2s ease;
+    }
+
+    .btn-link:hover {
+      transform: translateY(-2px);
+    }
+
+    .ig {
+      background: #fce7f3;
+      color: #be185d;
+    }
+
+    .line {
+      background: #ecfdf5;
+      color: #047857;
+    }
+
+    /* 區塊標題與卡片網格 */
+    h2 {
+      font-size: 1.3rem;
+      margin: 34px 0 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tag {
+      background: var(--yellow);
+      color: #744210;
+      font-size: 0.8rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 16px;
+    }
+
+    .grid-wide {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 6px 16px rgba(142, 170, 176, 0.12);
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      display: block;
+      background: #f1f5f9;
+    }
+
+    .grid-wide .card img {
+      aspect-ratio: 16 / 9;
+    }
+
+    .card-body {
+      padding: 14px;
+    }
+
+    .card-body h3 {
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .card-body p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 44px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    /* 複製成功提示氣泡 */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #2D3748;
+      color: #ffffff;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      opacity: 0;
+      transition: all 0.3s ease;
+      z-index: 999;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- 語言切換列 -->
+    <div class="lang-bar">
+      <button type="button" class="lang-btn active" onclick="setLang('zh', this)">🇹🇼 繁體中文</button>
+      <button type="button" class="lang-btn" onclick="setLang('th', this)">🇹🇭 ภาษาไทย</button>
+      <button type="button" class="lang-btn" onclick="setLang('en', this)">🇺🇸 English</button>
+    </div>
+
+    <!-- 個人數位名片 -->
+    <header class="profile">
+      <!-- 【個人大頭貼】直接修改 src="profile.jpg" 換成你的自拍照檔名 -->
+      <img class="avatar" src="profile.jpg" alt="Lin Xinyan 頭像" />
+
+      <div class="info">
+        <span class="badge" data-i18n="school">黎明技術學院 · 數位多媒體系（數媒一甲）</span>
+        <h1>Lin Xinyan <small style="color: var(--sage);">(林欣妍 / Lalana)</small></h1>
+        <p class="bio" data-i18n="bio">
+          來自泰國的數媒系大一新生 ✨ 喜歡日常穿搭（OOTD）、平面插畫、高中熱愛拍短片，現在正探索 AI 角色設計與短影音創作！
+        </p>
+        <div class="links">
+          <a class="btn-link ig" href="https://www.instagram.com/weilnak" target="_blank" rel="noopener noreferrer">📷 IG: @weilnak</a>
+          <button type="button" class="btn-link line" onclick="copyLine()">💬 LINE: weilweil_</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 1. OOTD 穿搭 -->
+    <h2>
+      <span data-i18n="sec_ootd">👗 我的穿搭風格 (My OOTD Lookbook)</span>
+      <span class="tag">Style</span>
+    </h2>
+    <div class="grid">
+      <div class="card">
+        <!-- 【OOTD 穿搭 1】修改 src 換成你的穿搭照檔名 -->
+        <img src="IMG_0770.jpg" alt="OOTD 1 - Y2K 街頭紫調" />
+        <div class="card-body">
+          <h3 data-i18n="o1_t">Y2K 街頭紫調</h3>
+          <p data-i18n="o1_d">紫色羅紋背心搭配高腰牛仔褲與復古墨鏡，隨性又帶點酷感。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <!-- 【OOTD 穿搭 2】修改 src 換成你的穿搭照檔名 -->
+        <img src="IMG_1803.jpg" alt="OOTD 2 - 復古學院撞色風" />
+        <div class="card-body">
+          <h3 data-i18n="o2_t">復古學院撞色風</h3>
+          <p data-i18n="o2_d">綠條紋連帽針織外套疊穿格紋短裙與瑪莉珍鞋，俏皮可愛。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <!-- 【OOTD 穿搭 3】修改 src 換成你的穿搭照檔名 -->
+        <img src="IMG_8264.jpg" alt="OOTD 3 - 個性裙褲疊穿" />
+        <div class="card-body">
+          <h3 data-i18n="o3_t">個性裙褲疊穿</h3>
+          <p data-i18n="o3_d">印花黑 T 搭配條紋荷葉裙疊穿丹寧長褲，日系街頭層次感。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <!-- 【OOTD 穿搭 4】修改 src 換成你的穿搭照檔名 -->
+        <img src="IMG_4447.jpg" alt="OOTD 4 - 森林系甜酷格紋" />
+        <div class="card-body">
+          <h3 data-i18n="o4_t">森林系甜酷格紋</h3>
+          <p data-i18n="o4_d">黑灰格紋蝴蝶結上衣搭配波點長裙與報童帽，溫柔又有個性。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. 平面繪圖作品 -->
+    <h2>
+      <span data-i18n="sec_art">🎨 平面繪圖作品 (2D Illustration)</span>
+      <span class="tag" data-i18n="tag_art">數媒一甲 · 平面繪圖</span>
+    </h2>
+    <div class="grid">
+      <div class="card">
+        <!-- 【平面繪圖 1】修改 src 換成你的插畫檔名 -->
+        <img src="IMG_5430.jpg" alt="平面繪圖 1 - 森系雀斑小精靈" />
+        <div class="card-body">
+          <h3 data-i18n="a1_t">森系雀斑小精靈</h3>
+          <p data-i18n="a1_d">莫蘭迪灰綠背景搭配綠葉髮絲與雀斑角色頭像設計。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <!-- 【平面繪圖 2】修改 src 換成你的插畫檔名 -->
+        <img src="IMG_5431.jpg" alt="平面繪圖 2 - My Cute LeeMing 67 Bird" />
+        <div class="card-body">
+          <h3>My Cute LeeMing 67 Bird</h3>
+          <p data-i18n="a2_d">為黎明技術學院創作的吉祥物小鳥插畫與紅色領結。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <!-- 【平面繪圖 3】修改 src 換成你的插畫檔名 -->
+        <img src="IMG_5432.png" alt="平面繪圖 3 - 可愛農場小動物" />
+        <div class="card-body">
+          <h3 data-i18n="a3_t">可愛農場小動物</h3>
+          <p data-i18n="a3_d">暖棕色調與幾何色塊繪製的小白雞與粉紅小豬。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. 產業論壇 AI 創作 -->
+    <h2>
+      <span data-i18n="sec_ai">🤖 AI 角色與短片創作</span>
+      <span class="tag" data-i18n="tag_ai">課程：產業論壇</span>
+    </h2>
+    <div class="grid-wide">
+      <div class="card">
+        <!-- 【AI 角色設計 A】修改 src 換成你的設計稿檔名 -->
+        <img src="IMG_4630.jpg" alt="AI 角色 REN" />
+        <div class="card-body">
+          <h3>Character A — REN</h3>
+          <p data-i18n="ai1_d">AI 角色三視圖與表情設定，冷靜優雅的金髮學院少爺。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <!-- 【AI 角色設計 B】修改 src 換成你的設計稿檔名 -->
+        <img src="IMG_4631.jpg" alt="AI 角色 HARU" />
+        <div class="card-body">
+          <h3>Character B — HARU</h3>
+          <p data-i18n="ai2_d">陽光開朗的少年角色 HARU，包含制服與休閒雙造型。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <!-- 【AI 短片場景】修改 src 換成你的場景圖檔名 -->
+        <img src="IMG_4632.jpg" alt="AI 短影音教室場景" />
+        <div class="card-body">
+          <h3 data-i18n="ai3_t">AI 短影音教室場景</h3>
+          <p data-i18n="ai3_d">AI 生成夕陽日系教室背景，串連角色故事製作成短片。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. 高中短片作品 -->
+    <h2>
+      <span data-i18n="sec_film">🎬 高中短片作品 (High School Short Films)</span>
+      <span class="tag" data-i18n="tag_film">泰國高中時期</span>
+    </h2>
+    <div class="grid">
+      <div class="card">
+        <!-- 【高中短片海報 1】修改 src 換成你的海報檔名 -->
+        <img src="IMG_9845.jpg" alt="HOPE 短片海報" />
+        <div class="card-body">
+          <h3>HOPE (2024)</h3>
+          <p data-i18n="f1_d">擔任編劇與導演，以細膩青春情感為主題的校園短片。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <!-- 【高中短片海報 2】修改 src 換成你的海報檔名 -->
+        <img src="IMG_9907.jpg" alt="Eternal Film 短片海報" />
+        <div class="card-body">
+          <h3>Eternal Film</h3>
+          <p data-i18n="f2_d">與高中團隊 Student 5.6 共同創作的友情奇幻短片。</p>
+        </div>
+      </div>
+    </div>
+
+    <footer>© 2026 Lin Xinyan (林欣妍) · 黎明技術學院 數位多媒體系 數媒一甲</footer>
+  </div>
+
+  <!-- 複製成功提示氣泡 -->
+  <div id="toast" class="toast">已複製 LINE ID: weilweil_</div>
+
+  <script>
+    // 三語翻譯字典 (繁體中文 / ภาษาไทย / English)
+    const i18n = {
+      zh: {
+        school: "黎明技術學院 · 數位多媒體系（數媒一甲）",
+        bio: "來自泰國的數媒系大一新生 ✨ 喜歡日常穿搭（OOTD）、平面插畫、高中熱愛拍短片，現在正探索 AI 角色設計與短影音創作！",
+        sec_ootd: "👗 我的穿搭風格 (My OOTD Lookbook)",
+        o1_t: "Y2K 街頭紫調",
+        o1_d: "紫色羅紋背心搭配高腰牛仔褲與復古墨鏡，隨性又帶點酷感。",
+        o2_t: "復古學院撞色風",
+        o2_d: "綠條紋連帽針織外套疊穿格紋短裙與瑪莉珍鞋，俏皮可愛。",
+        o3_t: "個性裙褲疊穿",
+        o3_d: "印花黑 T 搭配條紋荷葉裙疊穿丹寧長褲，日系街頭層次感。",
+        o4_t: "森林系甜酷格紋",
+        o4_d: "黑灰格紋蝴蝶結上衣搭配波點長裙與報童帽，溫柔又有個性。",
+        sec_art: "🎨 平面繪圖作品 (2D Illustration)",
+        tag_art: "數媒一甲 · 平面繪圖",
+        a1_t: "森系雀斑小精靈",
+        a1_d: "莫蘭迪灰綠背景搭配綠葉髮絲與雀斑角色頭像設計。",
+        a2_d: "為黎明技術學院創作的吉祥物小鳥插畫與紅色領結。",
+        a3_t: "可愛農場小動物",
+        a3_d: "暖棕色調與幾何色塊繪製的小白雞與粉紅小豬。",
+        sec_ai: "🤖 AI 角色與短片創作",
+        tag_ai: "課程：產業論壇",
+        ai1_d: "AI 角色三視圖與表情設定，冷靜優雅的金髮學院少爺。",
+        ai2_d: "陽光開朗的少年角色 HARU，包含制服與休閒雙造型。",
+        ai3_t: "AI 短影音教室場景",
+        ai3_d: "AI 生成夕陽日系教室背景，串連角色故事製作成短片。",
+        sec_film: "🎬 高中短片作品 (High School Short Films)",
+        tag_film: "泰國高中時期",
+        f1_d: "擔任編劇與導演，以細膩青春情感為主題的校園短片。",
+        f2_d: "與高中團隊 Student 5.6 共同創作的友情奇幻短片。",
+        copied: "已複製 LINE ID: weilweil_"
+      },
+      th: {
+        school: "สถาบันเทคโนโลยีหลี่หมิง · สาขาดิจิทัลมัลติมีเดีย (數媒一甲)",
+        bio: "นักศึกษาปี 1 จากประเทศไทย ✨ ชอบแต่งตัว (OOTD), วาดภาพ 2D สมัย ม.ปลาย ชอบทำหนังสั้น และตอนนี้กำลังเรียนทำคลิปและออกแบบตัวละคร AI!",
+        sec_ootd: "👗 สไตล์การแต่งตัว (My OOTD Lookbook)",
+        o1_t: "Y2K สตรีทโทนม่วง",
+        o1_d: "เสื้อกล้ามไหมพรมสีม่วงแมตช์กางเกงยีนส์เอวสูงและแว่นกันแดด",
+        o2_t: "สไตล์คอลเลจวินเทจ",
+        o2_d: "เสื้อคลุมไหมพรมมีฮู้ดลายทางสีเขียวแมตช์กระโปรงลายสก็อต",
+        o3_t: "เลเยอร์กระโปรงทับกางเกง",
+        o3_d: "เสื้อยืดดำใส่ทับด้วยกระโปรงระบายลายทางและกางเกงยีนส์",
+        o4_t: "สาวหวานอมเท่ลายสก็อต",
+        o4_d: "เสื้อสายเดี่ยวลายสก็อตผูกโบว์คู่กับกระโปรงลายจุดและหมวกเบเร่ต์",
+        sec_art: "🎨 ผลงานวิชา平面繪圖 (2D Illustration)",
+        tag_art: "數媒一甲 · 平面繪圖",
+        a1_t: "คาแรคเตอร์ภูตน้อยผมเขียว",
+        a1_d: "ออกแบบตัวละครโทนสีเขียวพาสเทลพร้อมดีเทลกระบนใบหน้า",
+        a2_d: "มาสคอตนกน้อยประจำสถาบัน Lee-Ming พร้อมหูกระต่ายสีแดง",
+        a3_t: "สัตว์น้อยในฟาร์ม",
+        a3_d: "ภาพประกอบรูปทรงเรขาคณิตน้องไก่ขาวและน้องหมูสีชมพู",
+        sec_ai: "🤖 ออกแบบตัวละครและคลิป AI",
+        tag_ai: "วิชา：產業論壇",
+        ai1_d: "ออกแบบแผ่นคาแรคเตอร์ตัวละคร REN คุณชายผมบลอนด์มาดนิ่ง",
+        ai2_d: "ออกแบบตัวละคร HARU เด็กหนุ่มอารมณ์ดี พร้อมชุดนักเรียนและชุดลำลอง",
+        ai3_t: "ฉากห้องเรียนจาก AI",
+        ai3_d: "สร้างฉากห้องเรียนญี่ปุ่นยามเย็นด้วย AI เพื่อทำคลิปสั้น",
+        sec_film: "🎬 ผลงานหนังสั้นสมัย ม.ปลาย (High School Short Films)",
+        tag_film: "สมัยเรียนที่ไทย",
+        f1_d: "เขียนบทและกำกับ หนังสั้นแนวโรแมนติกดราม่าวัยรุ่น",
+        f2_d: "ผลงานหนังสั้นแนวไซไฟ-มิตรภาพ ร่วมกับทีม Student 5.6",
+        copied: "คัดลอก LINE ID: weilweil_ แล้ว!"
+      },
+      en: {
+        school: "Lee-Ming Institute of Technology · Digital Multimedia (數媒一甲)",
+        bio: "Freshman from Thailand ✨ Passionate about fashion (OOTD), 2D illustration, high school short films, and now exploring AI character & video creation!",
+        sec_ootd: "👗 My OOTD Lookbook",
+        o1_t: "Y2K Purple Street",
+        o1_d: "Purple ribbed tank top with high-waisted jeans and retro sunglasses.",
+        o2_t: "Preppy Color-Block",
+        o2_d: "Olive striped hooded knit cardigan layered over a plaid skirt.",
+        o3_t: "Skirt-Over-Pants",
+        o3_d: "Graphic black tee layered with a striped ruffle skirt over jeans.",
+        o4_t: "Sweet & Edgy Plaid",
+        o4_d: "Plaid bow top paired with a polka-dot skirt and newsboy cap.",
+        sec_art: "🎨 2D Illustration",
+        tag_art: "Course: 2D Illustration",
+        a1_t: "Forest Freckle Sprite",
+        a1_d: "Avatar design featuring leafy green hair and cute freckles.",
+        a2_d: "Cute mascot bird illustration created for Lee-Ming Institute.",
+        a3_t: "Cute Farm Animals",
+        a3_d: "Geometric vector illustration of a white chicken and pink pig.",
+        sec_ai: "🤖 AI Character & Short Video",
+        tag_ai: "Course: Industry Forum",
+        ai1_d: "AI character sheet for REN, a stoic blonde young master.",
+        ai2_d: "Character design for HARU with uniform and casual outfits.",
+        ai3_t: "AI Anime Classroom",
+        ai3_d: "Sunset classroom background generated with AI for short videos.",
+        sec_film: "🎬 High School Short Films",
+        tag_film: "High School in Thailand",
+        f1_d: "Written and directed youth romance short film.",
+        f2_d: "Sci-fi friendship short film co-created with Student 5.6.",
+        copied: "Copied LINE ID: weilweil_"
+      }
+    };
+
+    let cur = 'zh';
+    let toastTimer = null;
+
+    function setLang(lang, btn) {
+      cur = lang;
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (i18n[lang] && i18n[lang][k]) {
+          el.textContent = i18n[lang][k];
+        }
+      });
+    }
+
+    function copyLine() {
+      const temp = document.createElement('textarea');
+      temp.value = 'weilweil_';
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+      } catch (e) {}
+      document.body.removeChild(temp);
+
+      const toast = document.getElementById('toast');
+      toast.textContent = i18n[cur].copied;
+      toast.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+  </script>
+</body>
+</html>
